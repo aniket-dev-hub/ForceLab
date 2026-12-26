@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://b8dc3iicyjhqi"]
+
+[ext_resource type="Script" uid="uid://dbyax2pcr45rw" path="res://scripts/start_menu.gd" id="1_thu50"]
+[ext_resource type="Texture2D" uid="uid://cubvk7kikthy2" path="res://assets/title.png" id="2_m7x51"]
+[ext_resource type="Texture2D" uid="uid://climmlsqa7ddn" path="res://assets/play-normal.png" id="3_u4qax"]
+[ext_resource type="Texture2D" uid="uid://4qt10d6404x6" path="res://assets/player-pressed.png" id="4_5byqq"]
+[ext_resource type="Texture2D" uid="uid://bft73cplgy5ys" path="res://assets/play-hover.png" id="5_e58y3"]
+[ext_resource type="Texture2D" uid="uid://dio0yi06dilb4" path="res://assets/quit-normal.png" id="6_apowk"]
+[ext_resource type="Texture2D" uid="uid://cy3pptm1pl76h" path="res://assets/quit-pressed.png" id="7_vnuwp"]
+[ext_resource type="Texture2D" uid="uid://c8ns7ent018h3" path="res://assets/quit-hover.png" id="8_egh8s"]
+
+[sub_resource type="Gradient" id="Gradient_b27kk"]
+
+[node name="startMenu" type="Control" unique_id=1696971719]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_thu50")
+
+[node name="background" type="ColorRect" parent="." unique_id=437688462]
+z_index = -10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="background" unique_id=2079323307]
+position = Vector2(576, 324)
+amount = 120
+lifetime = 10.0
+preprocess = 10.0
+emission_shape = 3
+emission_rect_extents = Vector2(576, 324)
+gravity = Vector2(0, 0)
+scale_amount_max = 2.5
+color_ramp = SubResource("Gradient_b27kk")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1942873662]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=185249804]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="titleLogo" type="TextureRect" parent="CenterContainer/VBoxContainer" unique_id=1295166848]
+texture_filter = 1
+custom_minimum_size = Vector2(560, 140)
+layout_mode = 2
+texture = ExtResource("2_m7x51")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="playButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=1466719874]
+texture_filter = 1
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+texture_normal = ExtResource("3_u4qax")
+texture_pressed = ExtResource("4_5byqq")
+texture_hover = ExtResource("5_e58y3")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="quitButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=574456487]
+texture_filter = 1
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+texture_normal = ExtResource("6_apowk")
+texture_pressed = ExtResource("7_vnuwp")
+texture_hover = ExtResource("8_egh8s")
+ignore_texture_size = true
+stretch_mode = 5

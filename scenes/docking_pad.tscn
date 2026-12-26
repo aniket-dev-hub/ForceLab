@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ch452nt0lxmc5"]
+
+[ext_resource type="Script" uid="uid://deoppjetptplc" path="res://scripts/docking_pad.gd" id="1_3geck"]
+[ext_resource type="Texture2D" uid="uid://dph6tiv5lq06n" path="res://assets/docking-pad.png" id="2_pd2nv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b27kk"]
+size = Vector2(120, 120)
+
+[node name="dockingPad" type="Area2D" unique_id=803145502]
+script = ExtResource("1_3geck")
+
+[node name="visual" type="Sprite2D" parent="." unique_id=610250396]
+scale = Vector2(2, 2)
+texture = ExtResource("2_pd2nv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=801766325]
+shape = SubResource("RectangleShape2D_b27kk")

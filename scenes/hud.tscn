@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://7bxfs7pslltp"]
+
+[ext_resource type="Script" uid="uid://bcnohg7j0rw4t" path="res://scripts/hud.gd" id="1_ahhtf"]
+[ext_resource type="Texture2D" uid="uid://b4qtod0pwhuia" path="res://assets/reset-normal.png" id="2_5pdws"]
+[ext_resource type="Texture2D" uid="uid://m407ssndcpuh" path="res://assets/retry-normal.png" id="2_6fi6k"]
+[ext_resource type="Texture2D" uid="uid://6fd2y04fa377" path="res://assets/reset-pressed.png" id="3_hd3ao"]
+[ext_resource type="Texture2D" uid="uid://4gjfx3mbwjwi" path="res://assets/retry-pressed.png" id="3_uo2fv"]
+[ext_resource type="Texture2D" uid="uid://bjbuwev0hwwcd" path="res://assets/reset-hover.png" id="4_0i1j5"]
+[ext_resource type="Texture2D" uid="uid://643dtrs1mnp0" path="res://assets/retry-hover.png" id="4_047uy"]
+[ext_resource type="Texture2D" uid="uid://hee62ddljtwj" path="res://assets/menu-normal.png" id="8_mphia"]
+[ext_resource type="Texture2D" uid="uid://ql08h63tmrq4" path="res://assets/menu-pressed.png" id="9_0m4u7"]
+[ext_resource type="Texture2D" uid="uid://ufmmkrt5b5gm" path="res://assets/menu-hover.png" id="10_apjy4"]
+
+[node name="HUD" type="CanvasLayer" unique_id=33746323]
+script = ExtResource("1_ahhtf")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2052962685]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -575.0
+offset_top = 76.0
+offset_right = -325.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=838469305]
+layout_mode = 2
+
+[node name="statsLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=391767078]
+layout_mode = 2
+
+[node name="massLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1161853147]
+layout_mode = 2
+
+[node name="massSlider" type="HSlider" parent="PanelContainer/VBoxContainer" unique_id=2103311376]
+layout_mode = 2
+focus_mode = 0
+min_value = 0.5
+max_value = 10.0
+step = 0.5
+value = 2.0
+
+[node name="resetButton" type="TextureButton" parent="PanelContainer/VBoxContainer" unique_id=1123447573]
+custom_minimum_size = Vector2(128, 36)
+layout_mode = 2
+focus_mode = 0
+texture_normal = ExtResource("2_5pdws")
+texture_pressed = ExtResource("3_hd3ao")
+texture_hover = ExtResource("4_0i1j5")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="statusLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=849047723]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/VBoxContainer" unique_id=1549523461]
+layout_mode = 2
+
+[node name="Legend" type="VBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1891730842]
+layout_mode = 2
+
+[node name="velocityRow" type="HBoxContainer" parent="PanelContainer/VBoxContainer/Legend" unique_id=611314978]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="velocitySwatch" type="ColorRect" parent="PanelContainer/VBoxContainer/Legend/velocityRow" unique_id=423795390]
+custom_minimum_size = Vector2(16, 4)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.19607843, 0.8039216, 0.19607843, 1)
+
+[node name="velocityLabel" type="Label" parent="PanelContainer/VBoxContainer/Legend/velocityRow" unique_id=1149466165]
+layout_mode = 2
+text = "Velocity (v) - motion"
+
+[node name="forceRow" type="HBoxContainer" parent="PanelContainer/VBoxContainer/Legend" unique_id=2141545487]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="forceSwatch" type="ColorRect" parent="PanelContainer/VBoxContainer/Legend/forceRow" unique_id=1102944341]
+custom_minimum_size = Vector2(16, 4)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(1, 0.27058825, 0, 1)
+
+[node name="forceLabel" type="Label" parent="PanelContainer/VBoxContainer/Legend/forceRow" unique_id=955579437]
+layout_mode = 2
+text = "Net Force (F) - thrust"
+
+[node name="thrustRow" type="HBoxContainer" parent="PanelContainer/VBoxContainer/Legend" unique_id=969542712]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="thrustSwatch" type="ColorRect" parent="PanelContainer/VBoxContainer/Legend/thrustRow" unique_id=1348465188]
+custom_minimum_size = Vector2(16, 4)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(1, 0.84313726, 0, 1)
+
+[node name="thrustLabel" type="Label" parent="PanelContainer/VBoxContainer/Legend/thrustRow" unique_id=467938711]
+layout_mode = 2
+text = "Thrust (Ft) - engine"
+
+[node name="externalRow" type="HBoxContainer" parent="PanelContainer/VBoxContainer/Legend" unique_id=1719170329]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="externalSwatch" type="ColorRect" parent="PanelContainer/VBoxContainer/Legend/externalRow" unique_id=1358892237]
+custom_minimum_size = Vector2(16, 4)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0, 1, 1, 1)
+
+[node name="externalLabel" type="Label" parent="PanelContainer/VBoxContainer/Legend/externalRow" unique_id=2124008365]
+layout_mode = 2
+text = "External (Fext) - field"
+
+[node name="resultOverlay" type="ColorRect" parent="." unique_id=1562857874]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.54901963)
+
+[node name="CenterContainer" type="CenterContainer" parent="resultOverlay" unique_id=2024099958]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="resultcard" type="PanelContainer" parent="resultOverlay/CenterContainer" unique_id=309661444]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="resultOverlay/CenterContainer/resultcard" unique_id=115039010]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="resultTitle" type="TextureRect" parent="resultOverlay/CenterContainer/resultcard/VBoxContainer" unique_id=548692591]
+texture_filter = 1
+custom_minimum_size = Vector2(480, 84)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="resultSubtitle" type="Label" parent="resultOverlay/CenterContainer/resultcard/VBoxContainer" unique_id=509943126]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="resultOverlay/CenterContainer/resultcard/VBoxContainer" unique_id=1630357061]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="retry" type="TextureButton" parent="resultOverlay/CenterContainer/resultcard/VBoxContainer/HBoxContainer" unique_id=328287841]
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+texture_normal = ExtResource("2_6fi6k")
+texture_pressed = ExtResource("3_uo2fv")
+texture_hover = ExtResource("4_047uy")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="menu" type="TextureButton" parent="resultOverlay/CenterContainer/resultcard/VBoxContainer/HBoxContainer" unique_id=393924669]
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+texture_normal = ExtResource("8_mphia")
+texture_pressed = ExtResource("9_0m4u7")
+texture_hover = ExtResource("10_apjy4")
+ignore_texture_size = true
+stretch_mode = 5

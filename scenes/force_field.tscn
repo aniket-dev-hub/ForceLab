@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bhs0s585g02oy"]
+
+[ext_resource type="Script" uid="uid://6tuvc3g2276y" path="res://scripts/force_field.gd" id="1_3fsml"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b27kk"]
+radius = 90.0
+
+[node name="forceField" type="Area2D" unique_id=2092532523]
+script = ExtResource("1_3fsml")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1852565777]
+shape = SubResource("CircleShape2D_b27kk")
